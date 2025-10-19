@@ -1,0 +1,6 @@
+matplotlib
+scikit-learn
+dask[dataframe]
+nbconvert[webpdf]
+playwright
+graphviz

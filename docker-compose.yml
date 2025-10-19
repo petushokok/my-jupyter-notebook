@@ -1,0 +1,18 @@
+services:
+  jupyter:
+    build:
+      context: .
+    container_name: notebook
+    restart: unless-stopped
+    volumes:
+      # Твой локальный каталог ./jupyter-data монтируется как рабочая директория
+      - ./jupyter-data:/home/jovyan/work
+      # Твой Desktop попадает внутрь work/host-desktop
+      # ВАЖНО: ~ не разворачивается в compose — используем ${HOME}
+      - ${HOME}/Desktop/Katya:/home/jovyan/work/Katya:rw
+    command: >
+      start-notebook.py
+      --NotebookApp.token='${JUPYTER_TOKEN}'  
+      --NotebookApp.allow_origin='*'
+    ports:
+      - "40888:8888"   # теперь открыто на http://localhost:40888
