@@ -2,6 +2,16 @@ services:
   jupyter:
     build:
       context: .
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     container_name: notebook
     restart: unless-stopped
     volumes:
@@ -9,7 +19,7 @@ services:
       - ./jupyter-data:/home/jovyan/work
       # Твой Desktop попадает внутрь work/host-desktop
       # ВАЖНО: ~ не разворачивается в compose — используем ${HOME}
-      - ${HOME}/Desktop/Katya:/home/jovyan/work/Katya:rw
+      - ${EXTERNAL_STORAGE}:/home/jovyan/work/my-notebooks:rw
     command: >
       start-notebook.py
       --NotebookApp.token='${JUPYTER_TOKEN}'  

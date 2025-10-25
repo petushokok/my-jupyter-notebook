@@ -4,3 +4,4 @@ dask[dataframe]
 nbconvert[webpdf]
 playwright
 graphviz
+torch
